@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Vibe Check — 5 tips for AI-assisted coding</title>
+  <meta name="description" content="A five-minute talk: five habits (and a bonus) that make AI write the code you actually meant." />
+  <meta name="theme-color" content="#0b0a10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main class="deck" id="deck" aria-roledescription="carousel" aria-label="Vibe Check slides">
+
+    <!-- 00 · Title -->
+    <section class="slide" data-accent="lime" aria-label="Title">
+      <div class="slide__body">
+        <p class="kicker a" style="--d:0">▸ tips for AI-assisted coding</p>
+        <h1 class="title">
+          <span class="a" style="--d:1">Vibe</span>
+          <span class="a" style="--d:2"><span class="stroke">Check</span><span class="tick">✓</span></span>
+        </h1>
+        <p class="lede a" style="--d:3">Vibes get you a demo. <strong>Process gets you a product.</strong> Five habits that make the model write the code you actually meant.</p>
+      </div>
+      <div class="marquee a" style="--d:5" aria-hidden="true">
+        <div class="marquee__track">
+          <span>context ✦</span><span>specs ✦</span><span>mocks ✦</span><span>designs ✦</span><span>ATDD ✦</span><span>worktrees ✦</span>
+          <span>context ✦</span><span>specs ✦</span><span>mocks ✦</span><span>designs ✦</span><span>ATDD ✦</span><span>worktrees ✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Receipts · What I've been building -->
+    <section class="slide" data-accent="lime" aria-label="What I've been building">
+      <div class="slide__body">
+        <div class="buildhead">
+          <div class="stack">
+            <p class="kicker a" style="--d:0">▸ built with these habits</p>
+            <h2 class="h2 a" style="--d:1"><span id="project-count">24</span> projects. <span class="stroke">Six weeks.</span></h2>
+          </div>
+          <p class="lede small a" style="--d:2">Fitness, faith, family, kids, marketplaces, Bluetooth hardware and AI agents — all shipped on GitHub since October.</p>
+        </div>
+        <ul class="logos" id="projects"></ul>
+        <p class="mono muted small a" style="--d:12"><a href="https://github.com/QuinntyneBrown" target="_blank" rel="noopener">github.com/QuinntyneBrown</a></p>
+      </div>
+    </section>
+
+    <!-- 01 · Context -->
+    <section class="slide" data-accent="lime" aria-label="Tip 1: Context">
+      <div class="slide__body split">
+        <div class="stack">
+          <div class="tiphead a" style="--d:0"><span class="num stroke">01</span><span class="kicker">Context</span></div>
+          <h2 class="h2 a" style="--d:1">Ramble. <em>Out loud.</em></h2>
+          <p class="lede a" style="--d:2">Give the AI everything behind the idea, not just the ask. Hit the mic and talk it through — voice beats typing because you stop editing yourself.</p>
+          <blockquote class="quote a" style="--d:3">Context is the cheapest quality you will ever buy.</blockquote>
+        </div>
+        <div class="card a" style="--d:2">
+          <div class="voice">
+            <span class="mic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+            </span>
+            <div class="wave" aria-hidden="true"></div>
+            <span class="mono muted">04:12</span>
+          </div>
+          <p class="label">Talk about…</p>
+          <ul class="chips pop">
+            <li style="--i:0">How you thought of it</li>
+            <li style="--i:1">The people involved</li>
+            <li style="--i:2">How you met them</li>
+            <li style="--i:3">What you tried before</li>
+            <li style="--i:4">How it makes you feel</li>
+            <li style="--i:5">How the user should feel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Specs -->
+    <section class="slide" data-accent="violet" aria-label="Tip 2: Specifications">
+      <div class="slide__body split">
+        <div class="stack">
+          <div class="tiphead a" style="--d:0"><span class="num stroke">02</span><span class="kicker">Specifications</span></div>
+          <h2 class="h2 a" style="--d:1">Write the spec <em>before</em> the code.</h2>
+          <ol class="levels">
+            <li class="a" style="--d:2"><span class="mono acc">L1</span><span><b>High-level requirements</b><small>The why, the who, the outcome.</small></span></li>
+            <li class="a" style="--d:3"><span class="mono acc">L2</span><span><b>Detailed requirements</b><small>Numbered, testable, one behaviour each.</small></span></li>
+            <li class="a" style="--d:4"><span class="mono acc">L3</span><span><b>Gherkin acceptance criteria</b><small>Given / When / Then — drives ATDD.</small></span></li>
+          </ol>
+        </div>
+        <div class="stack a" style="--d:2">
+          <div class="code">
+            <div class="code__bar"><span>checkout.feature</span><span class="tag">@REQ-012</span></div>
+<pre class="type"><code><span class="l"><i class="k">Feature:</i> Guest checkout</span>
+<span class="l"><i class="k">  Scenario:</i> Pay without an account</span>
+<span class="l"><i class="s">    Given</i> a cart with 2 items</span>
+<span class="l"><i class="s">    When</i> I pay as a guest</span>
+<span class="l"><i class="s">    Then</i> I get an order number</span>
+<span class="l"><i class="s">    And</i> a receipt is emailed to me</span></code></pre>
+          </div>
+          <div class="trace">
+            <span class="pill" style="--i:0">REQ-012</span><span class="arrow" style="--i:0">→</span>
+            <span class="pill" style="--i:1">AC-012.1</span><span class="arrow" style="--i:1">→</span>
+            <span class="pill" style="--i:2">test_guest_checkout</span>
+            <span class="ok" style="--i:3">✓ traced</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Mocks -->
+    <section class="slide" data-accent="pink" aria-label="Tip 3: HTML mocks">
+      <div class="slide__body split">
+        <div class="stack">
+          <div class="tiphead a" style="--d:0"><span class="num stroke">03</span><span class="kicker">HTML mocks</span></div>
+          <h2 class="h2 a" style="--d:1">Show it. <em>Don’t describe it.</em></h2>
+          <p class="lede a" style="--d:2">Build real HTML mocks with the best skills, references and mocking tools you can find. A mock is a spec the model can see.</p>
+          <div class="tools a" style="--d:3">
+            <a class="tool" href="https://www.magicpatterns.com" target="_blank" rel="noopener"><b>Magic Patterns</b><small>AI mocks &amp; prototypes</small></a>
+            <a class="tool" href="https://21st.dev" target="_blank" rel="noopener"><b>21st.dev</b><small>inspiration &amp; components</small></a>
+            <span class="tool"><b>Skills + refs</b><small>the best you can find</small></span>
+          </div>
+          <p class="mono acc small a" style="--d:4">⚠ The best tool changes every day. Re-check often.</p>
+        </div>
+        <div class="browser a" style="--d:2">
+          <div class="browser__bar"><i></i><i></i><i></i><span>mock.html</span></div>
+          <div class="wire">
+            <div class="blk" style="--i:0;width:33%;height:1.5rem"></div>
+            <div class="wire__hero">
+              <div class="wire__col">
+                <div class="blk hot" style="--i:1;height:2.5rem"></div>
+                <div class="blk" style="--i:2;width:83%;height:.75rem"></div>
+                <div class="blk" style="--i:3;width:66%;height:.75rem"></div>
+                <div class="blk hot pillish" style="--i:4;width:8rem;height:2.25rem"></div>
+              </div>
+              <div class="blk" style="--i:2;min-height:7rem"></div>
+            </div>
+            <div class="wire__row">
+              <div class="blk" style="--i:5;height:5rem"></div>
+              <div class="blk" style="--i:6;height:5rem"></div>
+              <div class="blk" style="--i:7;height:5rem"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Designs -->
+    <section class="slide" data-accent="sky" aria-label="Tip 4: Detailed design">
+      <div class="slide__body split">
+        <div class="stack">
+          <div class="tiphead a" style="--d:0"><span class="num stroke">04</span><span class="kicker">Detailed design</span></div>
+          <h2 class="h2 a" style="--d:1">Iterate on <em>diagrams</em>, not code.</h2>
+          <ul class="bullets">
+            <li class="a" style="--d:2">A strong model writes the code conceptually — and catches inconsistencies early.</li>
+            <li class="a" style="--d:3">Changing a diagram is far cheaper than changing written code.</li>
+            <li class="a" style="--d:4">Docs for humans, but mostly to raise the quality of the output.</li>
+          </ul>
+          <div class="tags a" style="--d:5"><span>C4</span><span>Class</span><span>Sequence</span><span>@startuml</span></div>
+        </div>
+        <div class="card a" style="--d:2">
+          <div class="code__bar flat"><span>checkout.sequence.puml</span><span class="acc">rendered</span></div>
+          <svg class="seq" viewBox="0 0 420 260" fill="none" role="img" aria-label="Sequence diagram: Guest pays Checkout, Checkout charges Payments, approval returns, order number returns">
+            <g class="actors">
+              <rect x="20" y="6" width="110" height="34" rx="8"/><text x="75" y="28">Guest</text>
+              <rect x="155" y="6" width="110" height="34" rx="8"/><text x="210" y="28">Checkout</text>
+              <rect x="290" y="6" width="110" height="34" rx="8"/><text x="345" y="28">Payments</text>
+            </g>
+            <g class="lifelines"><line x1="75" y1="40" x2="75" y2="250"/><line x1="210" y1="40" x2="210" y2="250"/><line x1="345" y1="40" x2="345" y2="250"/></g>
+            <g class="msg" style="--i:0"><line x1="75" y1="75" x2="210" y2="75"/><path d="M203 71 L210 75 L203 79"/><text x="142" y="68">pay(cart)</text></g>
+            <g class="msg" style="--i:1"><line x1="210" y1="120" x2="345" y2="120"/><path d="M338 116 L345 120 L338 124"/><text x="277" y="113">charge(total)</text></g>
+            <g class="msg ret" style="--i:2"><line x1="345" y1="165" x2="210" y2="165"/><path d="M217 161 L210 165 L217 169"/><text x="277" y="158">approved</text></g>
+            <g class="msg ret" style="--i:3"><line x1="210" y1="210" x2="75" y2="210"/><path d="M82 206 L75 210 L82 214"/><text x="142" y="203">orderNo</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Build -->
+    <section class="slide" data-accent="lime" aria-label="Tip 5: Plan and build">
+      <div class="slide__body split">
+        <div class="stack">
+          <div class="tiphead a" style="--d:0"><span class="num stroke">05</span><span class="kicker">Plan &amp; build</span></div>
+          <h2 class="h2 a" style="--d:1">Plan it. Then build in <em>thin slices.</em></h2>
+          <p class="lede a" style="--d:2">Once context, specs, mocks and designs are done: plan with your best model, then build incrementally — one acceptance criterion at a time, test first.</p>
+          <div class="prompt a" style="--d:3"><span class="muted">/model</span> <span class="acc">opusplan</span><span class="caret">▍</span></div>
+        </div>
+        <div class="stack">
+          <div class="slice" style="--i:0"><span class="mono muted">AC-01</span><span class="grow">Guest adds items to cart</span><span class="rgr"><b class="r">red</b><b class="g">green</b><b class="f">refactor</b></span></div>
+          <div class="slice" style="--i:1"><span class="mono muted">AC-02</span><span class="grow">Guest pays without account</span><span class="rgr"><b class="r">red</b><b class="g">green</b><b class="f">refactor</b></span></div>
+          <div class="slice" style="--i:2"><span class="mono muted">AC-03</span><span class="grow">Receipt is emailed</span><span class="rgr"><b class="r">red</b><b class="g">green</b><b class="f">refactor</b></span></div>
+          <div class="slice" style="--i:3"><span class="mono muted">AC-04</span><span class="grow">Order shows in history</span><span class="rgr"><b class="r">red</b><b class="g">green</b><b class="f">refactor</b></span></div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Bonus -->
+    <section class="slide" data-accent="violet" aria-label="Bonus tip: worktrees">
+      <div class="slide__body split">
+        <div class="stack">
+          <div class="tiphead a" style="--d:0"><span class="num stroke">+1</span><span class="kicker">Bonus tip</span></div>
+          <h2 class="h2 a" style="--d:1">Use <em>git worktrees.</em></h2>
+          <p class="lede a" style="--d:2">One repo, many checkouts. Run several agents in parallel — each on its own branch, its own folder — without stepping on each other.</p>
+<pre class="term a" style="--d:3"><span class="muted">$ </span>git worktree add <span class="acc">../app-receipts</span> -b receipts
+<span class="muted">$ </span>git worktree list</pre>
+        </div>
+        <div class="stack">
+          <div class="lane a" style="--d:2;--c:var(--paper);--p:100%"><div class="lane__top"><span><i>⎇</i> main</span><span class="muted">~/app</span></div><div class="lane__bar"><i></i></div><div class="lane__meta"><b></b>agent 1 · reviewing</div></div>
+          <div class="lane a" style="--d:3;--c:var(--violet);--p:72%"><div class="lane__top"><span><i>⎇</i> receipts</span><span class="muted">~/app-receipts</span></div><div class="lane__bar"><i></i></div><div class="lane__meta"><b></b>agent 2 · AC-03 green</div></div>
+          <div class="lane a" style="--d:4;--c:var(--pink);--p:38%"><div class="lane__top"><span><i>⎇</i> history</span><span class="muted">~/app-history</span></div><div class="lane__bar"><i></i></div><div class="lane__meta"><b></b>agent 3 · AC-04 red</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Recap -->
+    <section class="slide" data-accent="lime" aria-label="Recap">
+      <div class="slide__body">
+        <p class="kicker a" style="--d:0">▸ the whole talk, in one screen</p>
+        <ol class="recap">
+          <li class="a" style="--d:1;--c:var(--lime)"><span class="mono">01</span><b>Ramble the context</b><small>voice, story, people, feelings</small></li>
+          <li class="a" style="--d:2;--c:var(--violet)"><span class="mono">02</span><b>Write the specs</b><small>high-level → detailed → Gherkin</small></li>
+          <li class="a" style="--d:3;--c:var(--pink)"><span class="mono">03</span><b>Mock it in HTML</b><small>Magic Patterns · 21st.dev</small></li>
+          <li class="a" style="--d:4;--c:var(--sky)"><span class="mono">04</span><b>Design in diagrams</b><small>C4 · class · sequence in PlantUML</small></li>
+          <li class="a" style="--d:5;--c:var(--lime)"><span class="mono">05</span><b>Plan, then build in slices</b><small>opusplan · ATDD</small></li>
+          <li class="a" style="--d:6;--c:var(--violet)"><span class="mono">+1</span><b>Parallelise with worktrees</b><small>one agent per branch</small></li>
+        </ol>
+        <p class="closer a" style="--d:8">Vibe <span class="stroke">checked</span> <span class="acc">✓</span></p>
+      </div>
+    </section>
+  </main>
+
+  <header class="chrome chrome--top">
+    <span class="brand"><i></i>Vibe Check</span>
+    <span class="chrome__label" id="label"></span>
+  </header>
+  <footer class="chrome chrome--bottom">
+    <span class="muted">5 tips · 5 minutes</span>
+    <nav class="nav" aria-label="Slide navigation">
+      <button id="prev" aria-label="Previous slide">←</button>
+      <span class="count" id="count" aria-live="polite">00 / 07</span>
+      <button id="next" aria-label="Next slide">NEXT →</button>
+    </nav>
+  </footer>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
